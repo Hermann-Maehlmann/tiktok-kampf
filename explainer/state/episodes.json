@@ -21,5 +21,22 @@
   "status": "entwurf",
   "geplant_fuer": "2026-11-27T19:00 Europe/Berlin",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8253235&openWithPostUuid=2132574586220397362"
+ },
+ {
+  "datum": "2026-11-30",
+  "id": "003-brain-trash",
+  "thema": "Brain cleans itself during sleep (glymphatic system)",
+  "fakten_quellen": [
+   "https://www.science.org/doi/10.1126/science.1241224",
+   "https://www.pnas.org/doi/full/10.1073/pnas.1721694115",
+   "https://www.nih.gov/news-events/nih-research-matters/sleep-deprivation-increases-alzheimers-protein",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9550574",
+   "https://www.jneurosci.org/content/41/37/7698"
+  ],
+  "credits_ca": 3640,
+  "kling": true,
+  "status": "entwurf",
+  "geplant_fuer": "2026-11-30T19:00 Europe/Berlin",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8253235&openWithPostUuid=-6464526214879293761"
  }
 ]
