@@ -38,5 +38,21 @@
   "status": "entwurf",
   "geplant_fuer": "2026-11-30T19:00 Europe/Berlin",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8253235&openWithPostUuid=-6464526214879293761"
+ },
+ {
+  "datum": "2026-11-30",
+  "id": "004-face-mites",
+  "thema": "Face mites (Demodex) live in your pores and mate on your face at night",
+  "fakten_quellen": [
+   "https://academic.oup.com/mbe/article/39/6/msac125/6604544",
+   "https://www.reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-faces",
+   "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0106265",
+   "https://www.snexplores.org/article/your-face-mites-pores-skin-good-thing"
+  ],
+  "credits_ca": 3720,
+  "kling": true,
+  "status": "entwurf",
+  "geplant_fuer": "2026-12-01T19:00 Europe/Berlin",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8253235&openWithPostUuid=8206744929182894632"
  }
 ]

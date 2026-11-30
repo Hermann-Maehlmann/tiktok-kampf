@@ -1,0 +1,331 @@
+{
+ "voice": "voice.mp3",
+ "music": "../../music/track03.mp3",
+ "words": "words.json",
+ "tail": 1.6,
+ "living": true,
+ "captions": "phrase",
+ "scenes": [
+  {
+   "start": 0.0,
+   "image": "img/s01.png",
+   "color": "#ff3b5c",
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "glow": 1.2
+   },
+   "video": "clips/v01.mp4"
+  },
+  {
+   "start": 5.28,
+   "image": "img/s02.png",
+   "color": "#ffd23f",
+   "motion": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "breathe": 1.3,
+    "glow": 1.2
+   }
+  },
+  {
+   "start": 8.16,
+   "image": "img/s03.png",
+   "color": "#ff5fd2",
+   "motion": "up",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "wobble": 3,
+    "glow": 1.1
+   }
+  },
+  {
+   "start": 12.08,
+   "image": "img/s04.png",
+   "color": "#3ee8ff",
+   "motion": "left",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "wobble": 6,
+    "breathe": 1.2
+   }
+  },
+  {
+   "start": 19.08,
+   "image": "img/s05.png",
+   "color": "#a8ff3e",
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "wobble": 3,
+    "flicker": 1
+   }
+  },
+  {
+   "start": 26.36,
+   "image": "img/s06.png",
+   "color": "#ff8a1f",
+   "motion": "right",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "glow": 1.3,
+    "breathe": 1.1
+   }
+  },
+  {
+   "start": 31.8,
+   "image": "img/s07.png",
+   "color": "#ffffff",
+   "motion": "out",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "wobble": 4,
+    "breathe": 1.4,
+    "glow": 1.2
+   }
+  },
+  {
+   "start": 41.12,
+   "image": "img/s08.png",
+   "color": "#ff3b5c",
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "flicker": 1,
+    "glow": 1.2
+   }
+  },
+  {
+   "start": 49.64,
+   "image": "img/s09.png",
+   "color": "#ffd23f",
+   "motion": "left",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "wobble": 5,
+    "glow": 1.1
+   }
+  },
+  {
+   "start": 54.64,
+   "image": "img/s10.png",
+   "color": "#ff5fd2",
+   "motion": "up",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "breathe": 1.5,
+    "glow": 1.2
+   }
+  },
+  {
+   "start": 59.84,
+   "image": "img/s11.png",
+   "color": "#3ee8ff",
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "fx": {
+    "breathe": 1.6,
+    "glow": 1.1
+   }
+  }
+ ],
+ "callouts": [
+  {
+   "at": 7.1,
+   "dur": 3.0,
+   "type": "label",
+   "text": "DEMODEX",
+   "sub": "face mite, a tiny arachnid",
+   "color": "#ffd23f",
+   "pos": [
+    0.36,
+    0.2
+   ],
+   "target": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "at": 10.6,
+   "dur": 1.4,
+   "type": "stat",
+   "text": "0.3 mm",
+   "sub": "about a third of a millimeter",
+   "color": "#ff5fd2",
+   "pos": [
+    0.5,
+    0.17
+   ]
+  },
+  {
+   "at": 12.4,
+   "dur": 4.4,
+   "type": "label",
+   "text": "HAIR FOLLICLE",
+   "sub": "mites live head-down inside",
+   "color": "#3ee8ff",
+   "pos": [
+    0.32,
+    0.18
+   ],
+   "target": [
+    0.46,
+    0.6
+   ]
+  },
+  {
+   "at": 17.4,
+   "dur": 1.7,
+   "type": "label",
+   "text": "SEBUM",
+   "sub": "skin oil = their food",
+   "color": "#ffd23f",
+   "pos": [
+    0.55,
+    0.26
+   ],
+   "target": [
+    0.78,
+    0.52
+   ]
+  },
+  {
+   "at": 23.0,
+   "dur": 3.2,
+   "type": "stat",
+   "text": "100%",
+   "sub": "of adults tested carried mite DNA",
+   "color": "#a8ff3e",
+   "pos": [
+    0.5,
+    0.17
+   ]
+  },
+  {
+   "at": 29.2,
+   "dur": 2.8,
+   "type": "label",
+   "text": "NO UV SHIELD",
+   "sub": "sun-protection genes lost",
+   "color": "#ff8a1f",
+   "pos": [
+    0.36,
+    0.2
+   ],
+   "target": [
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "at": 33.7,
+   "dur": 3.8,
+   "type": "label",
+   "text": "MELATONIN",
+   "sub": "borrowed from your skin at dusk",
+   "color": "#ff5fd2",
+   "pos": [
+    0.5,
+    0.24
+   ],
+   "target": [
+    0.3,
+    0.62
+   ]
+  },
+  {
+   "at": 44.4,
+   "dur": 3.0,
+   "type": "label",
+   "text": "ONE-CELL MUSCLES",
+   "sub": "each leg segment, one muscle cell",
+   "color": "#3ee8ff",
+   "pos": [
+    0.4,
+    0.2
+   ],
+   "target": [
+    0.56,
+    0.62
+   ]
+  },
+  {
+   "at": 48.0,
+   "dur": 1.6,
+   "type": "stat",
+   "text": "<1,000 CELLS",
+   "sub": "in a whole adult mite",
+   "color": "#ffffff",
+   "pos": [
+    0.5,
+    0.17
+   ]
+  },
+  {
+   "at": 50.6,
+   "dur": 3.6,
+   "type": "label",
+   "text": "GENOME REDUCTION",
+   "sub": "fewest genes of any arthropod",
+   "color": "#a8ff3e",
+   "pos": [
+    0.45,
+    0.28
+   ],
+   "target": [
+    0.62,
+    0.48
+   ]
+  },
+  {
+   "at": 57.3,
+   "dur": 2.5,
+   "type": "label",
+   "text": "FROM MOTHER",
+   "sub": "passed on around birth",
+   "color": "#ff8a1f",
+   "pos": [
+    0.4,
+    0.3
+   ],
+   "target": [
+    0.5,
+    0.64
+   ]
+  }
+ ]
+}
