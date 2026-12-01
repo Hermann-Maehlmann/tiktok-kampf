@@ -75,6 +75,7 @@ class Living:
             z0 = z1 = 1.06; dy = 0.04 - 0.08 * lin
         z = z0 + (z1 - z0) * (0.5 * p + 0.5 * lin)
         z *= 1.0 + 0.05 * (1 - from_ease(t / 0.35))
+        z *= fx.get("zoom", 1.0)
         bw, bh = self.w, self.h
         fx_, fy_ = focus
         wob = fx.get("wobble", 4.0)
@@ -110,7 +111,7 @@ class Living:
         # one light sweep per scene across the subject
         sp = (t / max(dur, 0.1)) * 3.2 - 1.6
         band = torch.exp(-((gx * 0.6 + gy * 0.35 - sp) ** 2) / 0.02)
-        out = out + band[None, None] * m * 0.16
+        out = out + band[None, None] * m * 0.16 * fx.get("sweep", 1.0)
         # flicker for fire/electric scenes
         if fx.get("flicker"):
             out = out * (1 + 0.07 * math.sin(t * 31) * math.sin(t * 13.7))

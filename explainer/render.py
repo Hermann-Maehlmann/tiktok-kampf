@@ -98,22 +98,28 @@ def make_sprite(r, color):
 
 
 class Particles:
-    def __init__(self, n=70, seed=7):
+    def __init__(self, n=70, seed=7, soft=False):
         rnd = random.Random(seed)
         cols = [(120, 240, 255), (255, 210, 90), (255, 90, 200), (255, 255, 255)]
+        if soft:
+            cols = [(190, 160, 255), (255, 200, 140), (150, 220, 255), (255, 255, 255)]
+        self.soft = soft
         self.p = []
         for _ in range(n):
-            r = rnd.choice([2, 2, 3, 4, 6])
+            r = rnd.choice([6, 9, 12, 16, 22]) if soft else rnd.choice([2, 2, 3, 4, 6])
             self.p.append(dict(x=rnd.random() * W, y=rnd.random() * H,
                                vy=-(15 + rnd.random() * 50), vx=rnd.uniform(-8, 8),
                                ph=rnd.random() * 6.28, f=rnd.uniform(1.5, 4),
                                spr=make_sprite(r, rnd.choice(cols))))
 
     def draw(self, arr, t):
+        tt = t * (0.3 if self.soft else 1.0)
         for q in self.p:
-            x = (q["x"] + q["vx"] * t) % W
-            y = (q["y"] + q["vy"] * t) % H
+            x = (q["x"] + q["vx"] * tt) % W
+            y = (q["y"] + q["vy"] * tt) % H
             a = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(q["ph"] + t * q["f"]))
+            if self.soft:
+                a *= 0.22
             s = q["spr"]
             sh, sw = s.shape[:2]
             x0, y0 = int(x - sw / 2), int(y - sh / 2)
@@ -168,6 +174,10 @@ def main():
     for i, s in enumerate(scenes):
         s["end"] = scenes[i + 1]["start"] if i + 1 < len(scenes) else total
         s["big"] = None
+    soft = ep.get("style") == "soft"
+    if ep.get("shots") == "auto":
+        from style2 import split_shots
+        scenes = split_shots(scenes, ep.get("shot_len", 2.8))
     cache = {}
     for s in scenes:
         if s.get("video"):
@@ -176,7 +186,28 @@ def main():
             cache[s["image"]] = load_scene_img(P(s["image"]))
         s["big"] = cache[s["image"]]
     overlay = build_overlay()
-    parts = Particles()
+    parts = Particles(n=26, seed=3, soft=True) if soft else Particles()
+    if soft:
+        xs = (np.arange(W) - W / 2) / (W / 2)
+        ys = (np.arange(H) - H / 2) / (H / 2)
+        overlay = (1.0 - 0.30 * np.clip((xs[None, :] ** 2 + ys[:, None] ** 2) / 1.8, 0, 1))[..., None].astype(np.float32)
+    mascot = wordtop = None
+    if soft:
+        from style2 import Mascot, WordTop
+        mascot = Mascot()
+    if ep.get("captions") == "word_top":
+        from style2 import WordTop
+        wordtop = WordTop(words, **ep.get("caption_opts", {}))
+    chapter = wordlow = cards = None
+    if ep.get("chapters"):
+        from style3 import Chapter
+        chapter = Chapter(ep["chapters"], total)
+    if ep.get("captions") == "word_low":
+        from style3 import WordLow
+        wordlow = WordLow(words, **ep.get("caption_opts", {}))
+    if ep.get("cards"):
+        from style3 import Cards
+        cards = Cards(ep["cards"])
     cap_cache = {}
     phrase = callouts = None
     if ep.get("captions") == "phrase":
@@ -208,6 +239,7 @@ def main():
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF", "21"), "-pix_fmt", "yuv420p", tmp_video],
                           stdin=subprocess.PIPE)
+    callouts_soft = [None]
     test = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x]
     for fi in (test or range(nframes)):
         t = fi / FPS
@@ -216,24 +248,50 @@ def main():
         img = render_scene(s, t)
         # short crossfade from previous scene
         ts = t - s["start"]
-        if si > 0 and ts < 0.18:
+        xf = 0.10 if soft else 0.18
+        if si > 0 and ts < xf:
             pv = scenes[si - 1]
             prev = render_scene(pv, t)
-            k = ease(ts / 0.18)
+            k = ease(ts / xf)
             img = prev * (1 - k) + img * k
         arr = np.array(img, np.float32)
         # glow pulse
-        arr *= 1.0 + 0.05 * math.sin(t * 3.0)
+        if not soft:
+            arr *= 1.0 + 0.05 * math.sin(t * 3.0)
         parts.draw(arr, t)
-        # flash on cut
-        if si > 0 and ts < 0.12:
-            arr += (1 - ts / 0.12) * 0.25
-        # chromatic offset
-        arr[:, 3:, 0] = arr[:, :-3, 0]
-        arr[:, :-3, 2] = arr[:, 3:, 2]
+        if not soft:
+            # flash on cut
+            if si > 0 and ts < 0.12:
+                arr += (1 - ts / 0.12) * 0.25
+            # chromatic offset
+            arr[:, 3:, 0] = arr[:, :-3, 0]
+            arr[:, :-3, 2] = arr[:, 3:, 2]
         arr *= overlay
-        arr += np.random.default_rng(fi).normal(0, 0.012, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1)
+        arr += np.random.default_rng(fi).normal(0, 0.006 if soft else 0.012, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1)
         frame = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8))
+        if mascot and s.get("char"):
+            frame = frame.convert("RGBA")
+            mascot.draw(frame, s["char"], ts, t)
+            frame = frame.convert("RGB")
+        if chapter or wordlow or cards:
+            frame = frame.convert("RGBA")
+            if cards:
+                cards.draw(frame, t)
+            if chapter:
+                chapter.draw(frame, t)
+            if wordlow and t < voice_dur + 0.4:
+                wordlow.draw(frame, t, ep.get("highlight", ()))
+            frame = frame.convert("RGB")
+        if wordtop or (soft and ep.get("callouts")):
+            frame = frame.convert("RGBA")
+            if ep.get("callouts") and not phrase:
+                if callouts_soft[0] is None:
+                    from overlays import Callouts
+                    callouts_soft[0] = Callouts(ep["callouts"], FONT)
+                callouts_soft[0].draw(frame, t)
+            if wordtop and t < voice_dur + 0.4:
+                wordtop.draw(frame, t)
+            frame = frame.convert("RGB")
         if phrase:
             frame = frame.convert("RGBA")
             if callouts:
@@ -241,7 +299,7 @@ def main():
             if t < voice_dur + 0.4:
                 phrase.draw(frame, t, hex2rgb(s.get("color", "#ff3b5c")))
             frame = frame.convert("RGB")
-        wi, w = word_at(t) if not phrase else (None, None)
+        wi, w = word_at(t) if not (phrase or wordtop or wordlow) else (None, None)
         if w is not None and t < voice_dur + 0.4:
             txt = w["text"].strip(".,!?;:\"“”").strip()
             txt = txt[:1].upper() + txt[1:]
