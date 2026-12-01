@@ -1,0 +1,192 @@
+{
+ "voice": "voice.mp3",
+ "words": "words.json",
+ "music": "/home/user/tiktok-kampf/explainer/music/track02.mp3",
+ "music_vol": 0.13,
+ "date": "1 DEC 2026",
+ "outro": 57.24,
+ "intro_cam": [
+  25,
+  22,
+  115
+ ],
+ "stories": [
+  {
+   "start": 3.6,
+   "cam": [
+    -3.5,
+    40.0,
+    20
+   ],
+   "countries": [
+    {
+     "iso": "ESP",
+     "style": "flag",
+     "flag": "es"
+    }
+   ],
+   "pins": [
+    {
+     "lon": -3.7,
+     "lat": 40.4,
+     "label": "MADRID"
+    }
+   ],
+   "card": {
+    "source": "ASSOCIATED PRESS",
+    "date": "30 NOV 2026",
+    "headline": "Conservatives win Spain's election, S\u00e1nchez quits as Socialist leader",
+    "highlight": "S\u00e1nchez quits",
+    "img": "img/n01.png",
+    "place": "MADRID"
+   }
+  },
+  {
+   "start": 17.32,
+   "cam": [
+    122.0,
+    38.5,
+    32
+   ],
+   "countries": [
+    {
+     "iso": "PRK",
+     "style": "flag",
+     "flag": "kp"
+    },
+    {
+     "iso": "CHN",
+     "style": "flag",
+     "flag": "cn"
+    }
+   ],
+   "pins": [
+    {
+     "lon": 125.75,
+     "lat": 39.03,
+     "label": "PYONGYANG"
+    },
+    {
+     "lon": 116.4,
+     "lat": 39.9,
+     "label": "BEIJING"
+    }
+   ],
+   "card": {
+    "source": "REUTERS",
+    "date": "30 NOV 2026",
+    "headline": "Kim Jong Un takes private train to China for first state visit since 1982",
+    "highlight": "first state visit",
+    "img": "img/n02.png",
+    "place": "NORTH KOREA \u2013 CHINA"
+   }
+  },
+  {
+   "start": 29.36,
+   "cam": [
+    46,
+    32,
+    42
+   ],
+   "countries": [
+    {
+     "iso": "ISR",
+     "style": "flag",
+     "flag": "il"
+    },
+    {
+     "iso": "IRN",
+     "style": "flag",
+     "flag": "ir"
+    }
+   ],
+   "pins": [
+    {
+     "lon": 51.39,
+     "lat": 35.69,
+     "label": "TEHRAN"
+    }
+   ],
+   "badges": [
+    {
+     "flag": "us",
+     "pos": [
+      0.12,
+      0.27
+     ],
+     "w": 130
+    }
+   ],
+   "card": {
+    "source": "ASSOCIATED PRESS",
+    "date": "1 DEC 2026",
+    "headline": "US talked Netanyahu out of striking Iran, officials say",
+    "highlight": "out of striking Iran",
+    "img": "img/n03.png",
+    "place": "MIDDLE EAST"
+   }
+  },
+  {
+   "start": 44.16,
+   "cam": [
+    3,
+    38,
+    255
+   ],
+   "countries": [
+    {
+     "iso": "USA",
+     "style": "flag",
+     "flag": "us"
+    },
+    {
+     "iso": "CHN",
+     "style": "flag",
+     "flag": "cn"
+    }
+   ],
+   "card": {
+    "source": "ASSOCIATED PRESS",
+    "date": "1 DEC 2026",
+    "headline": "Washington warns US firms: doing business in China is getting riskier",
+    "highlight": "getting riskier",
+    "img": "img/n04.png",
+    "place": "US \u2013 CHINA"
+   }
+  },
+  {
+   "start": 49.64,
+   "cam": [
+    25.5,
+    58.8,
+    16
+   ],
+   "countries": [
+    {
+     "iso": "EST",
+     "style": "flag",
+     "flag": "ee"
+    },
+    {
+     "iso": "RUS",
+     "style": "red"
+    }
+   ],
+   "pins": [
+    {
+     "lon": 28.19,
+     "lat": 59.38,
+     "label": "NARVA"
+    }
+   ],
+   "card": {
+    "source": "ISW",
+    "date": "1 DEC 2026",
+    "headline": "Estonia shuts road and foot crossings with Russia from today",
+    "highlight": "shuts",
+    "img": "img/n05.png",
+    "place": "NARVA BORDER"
+   }
+  }
+ ]
+}
