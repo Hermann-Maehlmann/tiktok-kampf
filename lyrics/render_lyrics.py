@@ -60,7 +60,13 @@ class Scene:
 # ---------------- lyric captions ----------------
 def make_lines(words, manual=None, maxw=5, gap=0.55):
     if manual:
-        return [[w for w in words if a - 0.05 <= w["start"] < b] for a, b in manual]
+        out = []
+        for a, b in manual:
+            l = [w for w in words if a - 0.02 <= w["start"] <= b]
+            n = max(1, math.ceil(len(l) / maxw))          # balanced chunks of <= maxw words
+            k = math.ceil(len(l) / n)
+            out += [l[i:i + k] for i in range(0, len(l), k)]
+        return [l for l in out if l]
     lines, cur = [], []
     for w in words:
         if cur and (len(cur) >= maxw or w["start"] - cur[-1]["end"] > gap or cur[-1]["text"].rstrip()[-1:] in ".,!?;:"):
@@ -72,7 +78,7 @@ def make_lines(words, manual=None, maxw=5, gap=0.55):
 
 
 class Lyrics:
-    def __init__(self, lines, y=0.13, size=124):
+    def __init__(self, lines, y=0.12, size=140):
         self.lines, self.y, self.size = lines, y, size
         self.layout = [self._layout(l) for l in lines]
 
