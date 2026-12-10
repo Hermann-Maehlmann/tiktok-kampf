@@ -1,0 +1,155 @@
+{
+ "words": "lyrics_words.json",
+ "offset": 149.5,
+ "duration": 32.25,
+ "ref_audio": "song.m4a",
+ "lines": [
+  [
+   0.2599999999999909,
+   2.0
+  ],
+  [
+   2.6399999999999864,
+   3.819999999999993
+  ],
+  [
+   4.240000000000009,
+   5.800000000000011
+  ],
+  [
+   6.840000000000003,
+   7.319999999999993
+  ],
+  [
+   7.659999999999997,
+   8.759999999999991
+  ],
+  [
+   9.120000000000005,
+   10.620000000000005
+  ],
+  [
+   11.439999999999998,
+   13.039999999999992
+  ],
+  [
+   13.340000000000003,
+   16.319999999999993
+  ],
+  [
+   16.72,
+   18.139999999999986
+  ],
+  [
+   18.400000000000006,
+   20.599999999999994
+  ],
+  [
+   22.560000000000002,
+   24.060000000000002
+  ],
+  [
+   24.74000000000001,
+   25.75999999999999
+  ],
+  [
+   26.22,
+   27.74000000000001
+  ],
+  [
+   28.0,
+   29.599999999999994
+  ],
+  [
+   29.900000000000006,
+   31.439999999999998
+  ]
+ ],
+ "scenes": [
+  {
+   "start": 0.0,
+   "img": "imgA/s01.png",
+   "motion": "in",
+   "accent": "#ffa6d9"
+  },
+  {
+   "start": 2.64,
+   "img": "imgA/s02.png",
+   "motion": "right",
+   "accent": "#9fdcff"
+  },
+  {
+   "start": 4.24,
+   "img": "imgA/s03.png",
+   "motion": "in",
+   "accent": "#ffd98a"
+  },
+  {
+   "start": 6.84,
+   "img": "imgA/s04.png",
+   "motion": "out",
+   "accent": "#ffd98a"
+  },
+  {
+   "start": 7.66,
+   "img": "imgA/s05.png",
+   "motion": "up",
+   "accent": "#ffd98a"
+  },
+  {
+   "start": 11.44,
+   "img": "imgA/s06.png",
+   "motion": "in",
+   "accent": "#ffa6d9"
+  },
+  {
+   "start": 13.34,
+   "img": "imgA/s07.png",
+   "motion": "left",
+   "accent": "#cdb0ff"
+  },
+  {
+   "start": 16.72,
+   "img": "imgA/s08.png",
+   "motion": "in",
+   "accent": "#ff9a8a"
+  },
+  {
+   "start": 18.4,
+   "img": "imgA/s09.png",
+   "motion": "out",
+   "accent": "#9fdcff"
+  },
+  {
+   "start": 22.56,
+   "img": "imgA/s10.png",
+   "motion": "right",
+   "accent": "#ffc98a"
+  },
+  {
+   "start": 24.74,
+   "img": "imgA/s11.png",
+   "motion": "in",
+   "accent": "#9fdcff"
+  },
+  {
+   "start": 26.22,
+   "img": "imgA/s12.png",
+   "motion": "up",
+   "accent": "#ffd98a"
+  },
+  {
+   "start": 28.0,
+   "img": "imgA/s13.png",
+   "motion": "in",
+   "accent": "#ffd98a"
+  },
+  {
+   "start": 29.9,
+   "img": "imgA/s14.png",
+   "motion": "out",
+   "accent": "#9be8b8"
+  }
+ ],
+ "max_words": 4
+}
