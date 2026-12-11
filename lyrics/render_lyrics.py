@@ -1,5 +1,6 @@
 """Lyrics story video ("see the lyrics" style, own art): full-screen illustrated scenes + karaoke-style lyric captions.
 Output is SILENT by default (Hermann adds the song as TikTok sound, starting at 0:00 of the snippet).
+Beat sync: "beats": beats.json (librosa beat_track, song seconds), "beat_fx": {punch, shake, decay, flash, flash_every}, "reframe_beats": N (jump crop every N beats), "hard_cuts": true, "snap_scenes": true.
 Usage: python3 render_lyrics.py episode.json out.mp4      PREVIEW=1 -> also out_preview.mp4 with the reference audio
        FRAMES=10,200 -> test jpgs.
 episode.json: {"words": "words.json", "offset": 3.2 (sec in reference audio where the snippet starts), "duration": 45,
@@ -42,11 +43,15 @@ class Scene:
         self.img = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
         self.sc = sc
 
-    def render(self, lt, dur):
+    def render(self, lt, dur, frame_=None, punch=0.0, shake=(0.0, 0.0)):
         k = ease(lt / max(dur, 0.1)) * 0.7 + 0.3 * (lt / max(dur, 0.1))
         mo = self.sc.get("motion", "in")
         z = {"in": 1.0 + 0.10 * k, "out": 1.10 - 0.10 * k}.get(mo, 1.05)
         fx, fy = self.sc.get("focus", [0.5, 0.5])
+        if frame_:                                                   # beat reframe: (zoom, dx, dy) relative to focus
+            z *= frame_[0]; fx += frame_[1]; fy += frame_[2]
+        z *= 1.0 + punch
+        fx += shake[0]; fy += shake[1]
         dx = {"left": 0.06 * (0.5 - k), "right": -0.06 * (0.5 - k)}.get(mo, 0) 
         dy = {"up": 0.05 * (0.5 - k)}.get(mo, 0)
         sway = 0.004 * math.sin(lt * 1.3)
@@ -116,7 +121,7 @@ class Lyrics:
                 x += d.textlength(toks[i], font=f) + sp
         return dict(toks=toks, pos=pos, font=f, h=len(rows) * lh, size=size)
 
-    def draw(self, frame, t, accent):
+    def draw(self, frame, t, accent, bump=0.0):
         for li, line in enumerate(self.lines):
             a, b = line[0]["start"] - 0.12, line[-1]["end"] + 0.35
             nxt = self.lines[li + 1][0]["start"] - 0.12 if li + 1 < len(self.lines) else b + 0.8
@@ -144,9 +149,24 @@ class Lyrics:
             sh.alpha_composite(lay)
             if alpha < 1:
                 sh.putalpha(sh.getchannel("A").point(lambda v: int(v * alpha)))
-            yy = int(H * self.y - 30 + 18 * (1 - fin))
+            yy = int(H * self.y - 30 + 18 * (1 - fin) - bump)
             frame.alpha_composite(sh, (0, yy))
             return
+
+
+# ---------------- beat sync ----------------
+REFRAMES = [(1.0, 0, 0), (1.32, 0, 0.04), (1.16, -0.07, 0.02), (1.42, 0.02, -0.02), (1.16, 0.07, 0.02), (1.28, 0, 0.08)]
+
+
+def snap(t, beats):
+    return min(beats, key=lambda b: abs(b - t)) if beats else t
+
+
+def beat_state(t, beats):
+    """index of last beat <= t and seconds since it"""
+    import bisect
+    i = bisect.bisect_right(beats, t) - 1
+    return (i, t - beats[i]) if i >= 0 else (-1, 9.0)
 
 
 # ---------------- particles / grade ----------------
@@ -183,6 +203,15 @@ def main():
              if w.get("type", "word") == "word" and off - 0.05 <= w["start"] < off + dur]
     lyr = Lyrics(make_lines(words, ep.get("lines"), ep.get("max_words", 5)), y=ep.get("cap_y", 0.15))
     scenes = ep["scenes"]
+    bfx = ep.get("beat_fx")
+    beats = []
+    if ep.get("beats"):
+        beats = [b - off for b in json.load(open(P(ep["beats"])))["beats"] if off - 0.5 <= b < off + dur + 0.5]
+    if beats and ep.get("snap_scenes"):
+        for i, s in enumerate(scenes):
+            if i: s["start"] = round(snap(s["start"], beats), 3)
+    hard = ep.get("hard_cuts", False)
+    rb = ep.get("reframe_beats", 0)
     for i, s in enumerate(scenes):
         s["end"] = scenes[i + 1]["start"] if i + 1 < len(scenes) else dur
         s["_o"] = Scene(s, base)
@@ -198,15 +227,33 @@ def main():
         t = fi / FPS
         si = max(i for i, s in enumerate(scenes) if s["start"] <= t or i == 0)
         s = scenes[si]
-        img = s["_o"].render(t - s["start"], s["end"] - s["start"])
+        punch, shake, flash, fr = 0.0, (0.0, 0.0), 0.0, None
+        if beats and bfx:
+            bi, since = beat_state(t, beats)
+            env = math.exp(-since / bfx.get("decay", 0.09))
+            strong = bi % 2 == 0
+            punch = bfx.get("punch", 0.04) * env * (1.0 if strong else 0.5)
+            sh = bfx.get("shake", 0.006) * env
+            shake = (sh * math.sin(bi * 2.3), sh * math.cos(bi * 1.7))
+            if bi % bfx.get("flash_every", 4) == 0:
+                flash = bfx.get("flash", 0.18) * math.exp(-since / 0.06)
+            if rb and s.get("reframe", True):
+                k0 = sum(1 for b in beats if s["start"] - 0.02 <= b <= t)     # beats since scene start
+                if k0 > 0:
+                    fr = REFRAMES[((k0 - 1) // rb) % len(REFRAMES)]
+        if hard and si and t - s["start"] < 0.15:                        # white pop on each hard cut
+            flash = max(flash, bfx.get("cut_flash", 0.3) if bfx else 0.3) * math.exp(-(t - s["start"]) / 0.05)
+        img = s["_o"].render(t - s["start"], s["end"] - s["start"], fr, punch, shake)
         # quick cross-dissolve into the next cut (0.18 s), with a tiny zoom punch on the new shot
-        if si + 1 < len(scenes) and t > scenes[si + 1]["start"] - 0.18:
+        if not hard and si + 1 < len(scenes) and t > scenes[si + 1]["start"] - 0.18:
             nx = scenes[si + 1]
             img = Image.blend(img, nx["_o"].render(0, nx["end"] - nx["start"]), ease((t - nx["start"] + 0.18) / 0.18))
         arr = np.asarray(img).astype(np.float32) / 255 * vig
+        if flash > 0.003:
+            arr = arr + (1 - arr) * flash
         frame = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
         particles(frame, t)
-        lyr.draw(frame, t, hexrgb(s.get("accent", "#ffc83d")))
+        lyr.draw(frame, t, hexrgb(s.get("accent", "#ffc83d")), punch * bfx.get("text_bump", 160) if bfx else 0.0)
         frame = frame.convert("RGB")
         if test:
             frame.save(f"{out}.{fi}.jpg", quality=88); continue
