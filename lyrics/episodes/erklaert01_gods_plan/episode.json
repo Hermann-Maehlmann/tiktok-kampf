@@ -1,0 +1,31 @@
+{
+ "song": "Drake - God's Plan (Scorpion, 2018), 77 BPM",
+ "tiktok_start": "start the sound on the line 'I finesse down Weston Road' (Apple preview 0:02.49 = downbeat before it)",
+ "beat": 0.77730,
+ "ref_audio": "/tmp/gp/preview.m4a",
+ "ref_offset": 2.487,
+ "title": "\u201cGOD'S PLAN\u201d",
+ "subtitle": "explained",
+ "cap_y": 0.58,
+ "scenes": [
+  {"img": "img/s01.png", "beats": 6, "motion": "in",  "title": true, "caps": [[1, "In *2018*,"], [3, "*Drake*"]]},
+  {"img": "img/s02.png", "beats": 4, "motion": "right", "caps": [[0, "got a budget"], [2, "for one"]]},
+  {"img": "img/s03.png", "beats": 4, "motion": "in",  "caps": [[0, "music video:"]]},
+  {"img": "img/s04.png", "beats": 4, "motion": "out", "caps": [[0, "*$996,631*"]]},
+  {"img": "img/s05.png", "beats": 6, "motion": "in",  "caps": [[0, "Most stars"], [2, "buy *cars*,"], [4, "*chains*,"]]},
+  {"img": "img/s06.png", "beats": 3, "motion": "left", "caps": [[0, "a *mansion*."]]},
+  {"img": "img/s07.png", "beats": 6, "motion": "in",  "caps": [[0, "Drake gave"], [2, "*all of it*"], [4, "away."]]},
+  {"img": "img/s08.png", "beats": 4, "motion": "right", "caps": [[0, "A grocery store"], [2, "in *Miami*:"]]},
+  {"img": "img/s09.png", "beats": 4, "motion": "in",  "caps": [[0, "*everything*"], [2, "free."]]},
+  {"img": "img/s10.png", "beats": 6, "motion": "out", "caps": [[0, "A student:"], [2, "*$50,000*"], [4, "for college."]]},
+  {"img": "img/s11.png", "beats": 4, "motion": "in",  "caps": [[0, "A women's shelter:"], [2, "a *check*,"]]},
+  {"img": "img/s12.png", "beats": 4, "motion": "left", "caps": [[0, "and *toys*"], [2, "for every kid."]]},
+  {"img": "img/s13.png", "beats": 3, "motion": "in",  "caps": [[0, "*Firefighters.*"]]},
+  {"img": "img/s14.png", "beats": 3, "motion": "right", "caps": [[0, "*Families.*"]]},
+  {"img": "img/s15.png", "beats": 3, "motion": "in",  "caps": [[0, "*Strangers.*"]]},
+  {"img": "img/s16.png", "beats": 4, "motion": "in",  "caps": [[0, "The biggest song"], [2, "of his life"]]},
+  {"img": "img/s17.png", "beats": 4, "motion": "out", "caps": [[0, "was *never*"], [2, "about him."]]},
+  {"polaroid": "img/s07.png", "bg": "img/s17.png", "beats": 6, "text": "Who would you help first?", "cta": "FOLLOW FOR THE NEXT SONG", "cta_at": 2.4},
+  {"img": "img/s01.png", "beats": 2, "motion": "in", "title": true, "caps": []}
+ ]
+}
