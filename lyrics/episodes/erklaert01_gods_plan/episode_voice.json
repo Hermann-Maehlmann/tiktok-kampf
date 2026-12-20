@@ -1,0 +1,167 @@
+{
+ "song": "Drake - God's Plan (Scorpion, 2018), 77 BPM",
+ "tiktok_start": "start the sound on the line 'I finesse down Weston Road' (Apple preview 0:02.49 = downbeat before it)",
+ "beat": 0.7773,
+ "ref_audio": "/tmp/gp/preview.m4a",
+ "ref_offset": 2.487,
+ "title": "\u201cGOD'S PLAN\u201d",
+ "subtitle": "explained",
+ "cap_y": 0.58,
+ "voice": {
+  "file": "voice.mp3",
+  "words": "voice_words.json",
+  "offset": 0.6,
+  "voice_name": "Brian - Warm Clear Narrator (dxYv57kZn9HoZi5Xcslm), eleven_v4",
+  "replace": [
+   [
+    18,
+    25,
+    "$996,631"
+   ],
+   [
+    59,
+    61,
+    "$50,000"
+   ]
+  ],
+  "accent": [
+   "Drake",
+   "Drake's",
+   "God's",
+   "Plan",
+   "2018",
+   "cars",
+   "chains",
+   "mansion",
+   "all",
+   "Miami",
+   "free",
+   "check",
+   "toys",
+   "Firefighters",
+   "Families",
+   "Strangers",
+   "label",
+   "never",
+   "first"
+  ]
+ },
+ "song_gain_db": -16,
+ "scenes": [
+  {
+   "img": "img/s01.png",
+   "at": 0,
+   "motion": "in",
+   "title": true
+  },
+  {
+   "img": "img/s02.png",
+   "at": 5.72,
+   "motion": "right"
+  },
+  {
+   "img": "img/s03.png",
+   "at": 7.159999999999999,
+   "motion": "in"
+  },
+  {
+   "img": "img/s04.png",
+   "at": 8.76,
+   "motion": "out"
+  },
+  {
+   "img": "img/s05.png",
+   "at": 13.24,
+   "motion": "in"
+  },
+  {
+   "img": "img/s06.png",
+   "at": 16.96,
+   "motion": "left"
+  },
+  {
+   "img": "img/s07.png",
+   "at": 18.28,
+   "motion": "in"
+  },
+  {
+   "img": "img/s08.png",
+   "at": 20.76,
+   "motion": "right"
+  },
+  {
+   "img": "img/s09.png",
+   "at": 23.240000000000002,
+   "motion": "in"
+  },
+  {
+   "img": "img/s10.png",
+   "at": 25.720000000000002,
+   "motion": "out"
+  },
+  {
+   "img": "img/s11.png",
+   "at": 29.080000000000002,
+   "motion": "in"
+  },
+  {
+   "img": "img/s12.png",
+   "at": 31.0,
+   "motion": "left"
+  },
+  {
+   "img": "img/s13.png",
+   "at": 33.64,
+   "motion": "in"
+  },
+  {
+   "img": "img/s14.png",
+   "at": 34.84,
+   "motion": "right"
+  },
+  {
+   "img": "img/s15.png",
+   "at": 35.800000000000004,
+   "motion": "in"
+  },
+  {
+   "img": "img/s03.png",
+   "at": 37.480000000000004,
+   "motion": "out",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "img": "img/s07.png",
+   "at": 40.2,
+   "motion": "out"
+  },
+  {
+   "img": "img/s16.png",
+   "at": 43.32,
+   "motion": "in"
+  },
+  {
+   "img": "img/s17.png",
+   "at": 45.480000000000004,
+   "motion": "out"
+  },
+  {
+   "polaroid": "img/s07.png",
+   "bg": "img/s17.png",
+   "at": 47.480000000000004,
+   "beats": 7,
+   "text": "Who would you help first?",
+   "cta": "FOLLOW FOR THE NEXT SONG",
+   "cta_at": 2.2
+  },
+  {
+   "img": "img/s01.png",
+   "beats": 2,
+   "motion": "in",
+   "title": true
+  }
+ ]
+}

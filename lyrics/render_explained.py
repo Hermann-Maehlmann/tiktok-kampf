@@ -121,18 +121,59 @@ def polaroid(frame_bg, sc, lt, dur, base, cache):
     return img
 
 
+def voice_caps(ep, base):
+    """1-2 word chunks synced to the voiceover. ep["voice"] = {"file", "words", "offset", "replace": [[first_idx, last_idx, "text"]],
+    "accent": ["Drake", ...]} -> list of (start, end, text)"""
+    v = ep["voice"]
+    off = v.get("offset", 0.0)
+    words = json.load(open(os.path.join(base, v["words"])))["words"]
+    rep = {a: (b, txt) for a, b, txt in v.get("replace", [])}
+    acc = set(x.lower() for x in v.get("accent", []))
+    toks, i = [], 0
+    while i < len(words):
+        if i in rep:
+            b, txt = rep[i]
+            toks.append((words[i]["start"], words[b]["end"], txt, True, True)); i = b + 1; continue
+        w = words[i]
+        txt = w["text"].replace('"', "").replace("\u201c", "").replace("...", "")
+        if not txt.startswith("["):
+            core = txt.strip(".,:;!?").lower()
+            toks.append((w["start"], w["end"], txt, core in acc, txt[-1:] in ".,:;!?" or w["text"].endswith("...")))
+        i += 1
+    caps, cur = [], []
+    for k, tk in enumerate(toks):
+        cur.append(tk)
+        nxt = toks[k + 1] if k + 1 < len(toks) else None
+        if tk[4] or len(cur) >= 2 or nxt is None or nxt[0] - tk[1] > 0.35 or (nxt[3] and not tk[3]):
+            text = " ".join(("*%s*" % c[2]) if c[3] else c[2] for c in cur)
+            end = (nxt[0] if nxt else tk[1] + 0.6)
+            caps.append((cur[0][0] + off - 0.05, min(end, tk[1] + 0.9) + off, text)); cur = []
+    return caps
+
+
 def main():
     ep_path, out = sys.argv[1], sys.argv[2]
     base = os.path.dirname(os.path.abspath(ep_path))
     ep = json.load(open(ep_path))
     P = ep["beat"]
     t = 0.0
-    for sc in ep["scenes"]:
-        sc["start"], sc["end"] = t, t + sc["beats"] * P
-        t = sc["end"]
+    for i, sc in enumerate(ep["scenes"]):
+        if "at" in sc:                                  # voice-driven: start snapped to the beat grid
+            t = round(sc["at"] / P) * P if i else 0.0
+        sc["start"] = t
+        if "beats" in sc:
+            t = t + sc["beats"] * P
         if "img" in sc:
             sc["_o"] = Scene(sc, base)
-    dur = t
+    for i, sc in enumerate(ep["scenes"]):
+        if "beats" not in sc:
+            sc["end"] = ep["scenes"][i + 1]["start"]
+        else:
+            sc["end"] = sc["start"] + sc["beats"] * P
+        if i + 1 < len(ep["scenes"]) and "at" in ep["scenes"][i + 1]:
+            sc["end"] = ep["scenes"][i + 1]["start"]
+    dur = ep["scenes"][-1]["end"]
+    vcaps = voice_caps(ep, base) if ep.get("voice") else None
     vig = vignette()
     cache = {}
     test = [int(x) for x in os.environ.get("FRAMES", "").split(",") if x]
@@ -158,7 +199,11 @@ def main():
             particles(frame, t, (255, 236, 200))
             caps = sc.get("caps", [])
             cur = [c for c in caps if c[0] * P <= lt + 1e-6]
-            if cur:
+            if vcaps is not None:
+                vc = [c for c in vcaps if c[0] <= t < c[1]]
+                if vc:
+                    caption(frame, vc[-1][2], t - vc[-1][0], ep.get("cap_y", 0.56))
+            elif cur:
                 cb = cur[-1]
                 caption(frame, cb[1], lt - cb[0] * P, ep.get("cap_y", 0.56))
             if sc.get("title"):
@@ -172,6 +217,24 @@ def main():
     if test:
         return
     ff.stdin.close(); ff.wait()
+    if ep.get("voice"):                                     # voiceover baked in; the song comes from TikTok
+        v = ep["voice"]
+        tmpv = out.replace(".mp4", "_v.mp4")
+        os.replace(out, tmpv)
+        d = int(v.get("offset", 0) * 1000)
+        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", tmpv, "-i", os.path.join(base, v["file"]), "-filter_complex",
+                               f"[1:a]adelay={d}|{d},apad,atrim=0:{dur:.3f},loudnorm=I=-14:TP=-1.5[a]", "-map", "0:v", "-map", "[a]",
+                               "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out])
+        os.remove(tmpv)
+        if os.environ.get("PREVIEW") and ep.get("ref_audio"):
+            pv = out.replace(".mp4", "_preview.mp4")
+            g = ep.get("song_gain_db", -16)
+            subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", out, "-ss", str(ep.get("ref_offset", 0)), "-i",
+                                   os.path.join(base, ep["ref_audio"]), "-filter_complex",
+                                   f"[1:a]volume={g}dB,afade=t=out:st=24:d=3[s];[0:a][s]amix=inputs=2:duration=first:normalize=0[a]",
+                                   "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", pv])
+        print("done", out, round(dur, 2), "s")
+        return
     if os.environ.get("PREVIEW") and ep.get("ref_audio"):
         pv = out.replace(".mp4", "_preview.mp4")
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", out, "-ss", str(ep.get("ref_offset", 0)), "-i",
