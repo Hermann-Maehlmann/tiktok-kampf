@@ -1,0 +1,789 @@
+{
+"words": [
+{
+"text": "Drake",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "had",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "almost",
+"start": 0.48,
+"end": 0.86
+},
+{
+"text": "$1",
+"start": 0.86,
+"end": 1.34
+},
+{
+"text": "million",
+"start": 1.34,
+"end": 1.84
+},
+{
+"text": "for",
+"start": 1.84,
+"end": 2.52
+},
+{
+"text": "a",
+"start": 2.52,
+"end": 2.66
+},
+{
+"text": "music",
+"start": 2.66,
+"end": 2.84
+},
+{
+"text": "video,",
+"start": 2.84,
+"end": 3.2
+},
+{
+"text": "and",
+"start": 3.52,
+"end": 3.72
+},
+{
+"text": "he",
+"start": 3.72,
+"end": 3.84
+},
+{
+"text": "didn't",
+"start": 3.84,
+"end": 4.0
+},
+{
+"text": "spend",
+"start": 4.0,
+"end": 4.26
+},
+{
+"text": "a",
+"start": 4.26,
+"end": 4.5
+},
+{
+"text": "single",
+"start": 4.5,
+"end": 4.86
+},
+{
+"text": "cent",
+"start": 4.86,
+"end": 5.26
+},
+{
+"text": "of",
+"start": 5.26,
+"end": 5.44
+},
+{
+"text": "it",
+"start": 5.44,
+"end": 5.54
+},
+{
+"text": "on",
+"start": 5.54,
+"end": 5.7
+},
+{
+"text": "himself.",
+"start": 5.7,
+"end": 6.06
+},
+{
+"text": "This",
+"start": 6.68,
+"end": 7.02
+},
+{
+"text": "is",
+"start": 7.02,
+"end": 7.26
+},
+{
+"text": "the",
+"start": 7.26,
+"end": 7.4
+},
+{
+"text": "story",
+"start": 7.4,
+"end": 7.72
+},
+{
+"text": "behind",
+"start": 7.72,
+"end": 8.06
+},
+{
+"text": "God's",
+"start": 8.06,
+"end": 8.58
+},
+{
+"text": "plan.",
+"start": 8.58,
+"end": 8.78
+},
+{
+"text": "It's",
+"start": 9.46,
+"end": 9.64
+},
+{
+"text": "2018.",
+"start": 9.64,
+"end": 10.14
+},
+{
+"text": "The",
+"start": 10.8,
+"end": 10.9
+},
+{
+"text": "label",
+"start": 10.9,
+"end": 11.1
+},
+{
+"text": "hands",
+"start": 11.1,
+"end": 11.4
+},
+{
+"text": "Drake",
+"start": 11.4,
+"end": 11.62
+},
+{
+"text": "a",
+"start": 11.62,
+"end": 11.8
+},
+{
+"text": "budget",
+"start": 11.8,
+"end": 12.0
+},
+{
+"text": "for",
+"start": 12.0,
+"end": 12.24
+},
+{
+"text": "one",
+"start": 12.24,
+"end": 12.56
+},
+{
+"text": "video,",
+"start": 12.56,
+"end": 12.94
+},
+{
+"text": "$996",
+"start": 14.64,
+"end": 15.24
+},
+{
+"text": ",631.",
+"start": 15.24,
+"end": 15.84
+},
+{
+"text": "Any",
+"start": 16.82,
+"end": 17.04
+},
+{
+"text": "other",
+"start": 17.04,
+"end": 17.24
+},
+{
+"text": "star?",
+"start": 17.24,
+"end": 17.48
+},
+{
+"text": "Cars,",
+"start": 17.96,
+"end": 18.22
+},
+{
+"text": "chains,",
+"start": 18.64,
+"end": 19.0
+},
+{
+"text": "a",
+"start": 19.3,
+"end": 19.4
+},
+{
+"text": "mansion.",
+"start": 19.4,
+"end": 19.7
+},
+{
+"text": "Drake,",
+"start": 20.32,
+"end": 20.6
+},
+{
+"text": "he",
+"start": 21.04,
+"end": 21.24
+},
+{
+"text": "takes",
+"start": 21.24,
+"end": 21.44
+},
+{
+"text": "the",
+"start": 21.44,
+"end": 21.6
+},
+{
+"text": "money",
+"start": 21.6,
+"end": 21.8
+},
+{
+"text": "and",
+"start": 21.8,
+"end": 22.26
+},
+{
+"text": "gives",
+"start": 22.26,
+"end": 22.48
+},
+{
+"text": "every",
+"start": 22.48,
+"end": 22.92
+},
+{
+"text": "last",
+"start": 22.92,
+"end": 23.22
+},
+{
+"text": "dollar",
+"start": 23.22,
+"end": 23.54
+},
+{
+"text": "away.",
+"start": 23.54,
+"end": 23.92
+},
+{
+"text": "He",
+"start": 24.4,
+"end": 24.54
+},
+{
+"text": "walks",
+"start": 24.54,
+"end": 24.7
+},
+{
+"text": "into",
+"start": 24.7,
+"end": 24.9
+},
+{
+"text": "a",
+"start": 24.9,
+"end": 25.08
+},
+{
+"text": "grocery",
+"start": 25.08,
+"end": 25.28
+},
+{
+"text": "store",
+"start": 25.28,
+"end": 25.6
+},
+{
+"text": "in",
+"start": 25.6,
+"end": 25.72
+},
+{
+"text": "Miami,",
+"start": 25.72,
+"end": 26.04
+},
+{
+"text": "grabs",
+"start": 26.36,
+"end": 26.52
+},
+{
+"text": "a",
+"start": 26.52,
+"end": 26.7
+},
+{
+"text": "megaphone",
+"start": 26.7,
+"end": 27.14
+},
+{
+"text": "and",
+"start": 27.14,
+"end": 27.28
+},
+{
+"text": "shouts,",
+"start": 27.28,
+"end": 27.6
+},
+{
+"text": "anything",
+"start": 27.6,
+"end": 28.18
+},
+{
+"text": "you",
+"start": 28.18,
+"end": 28.52
+},
+{
+"text": "want",
+"start": 28.52,
+"end": 28.72
+},
+{
+"text": "in",
+"start": 28.72,
+"end": 28.82
+},
+{
+"text": "here",
+"start": 28.82,
+"end": 29.04
+},
+{
+"text": "is",
+"start": 29.04,
+"end": 29.26
+},
+{
+"text": "free.",
+"start": 29.26,
+"end": 29.62
+},
+{
+"text": "People",
+"start": 30.18,
+"end": 30.5
+},
+{
+"text": "are",
+"start": 30.5,
+"end": 30.76
+},
+{
+"text": "losing",
+"start": 30.76,
+"end": 31.14
+},
+{
+"text": "their",
+"start": 31.14,
+"end": 31.4
+},
+{
+"text": "minds.",
+"start": 31.4,
+"end": 31.9
+},
+{
+"text": "Then",
+"start": 32.4,
+"end": 32.66
+},
+{
+"text": "he",
+"start": 32.66,
+"end": 32.84
+},
+{
+"text": "surprises",
+"start": 32.84,
+"end": 33.26
+},
+{
+"text": "a",
+"start": 33.26,
+"end": 33.48
+},
+{
+"text": "student",
+"start": 33.48,
+"end": 33.72
+},
+{
+"text": "with",
+"start": 33.72,
+"end": 33.94
+},
+{
+"text": "$50",
+"start": 33.94,
+"end": 34.4
+},
+{
+"text": ",000",
+"start": 34.4,
+"end": 34.9
+},
+{
+"text": "for",
+"start": 34.9,
+"end": 35.4
+},
+{
+"text": "college.",
+"start": 35.4,
+"end": 35.8
+},
+{
+"text": "He",
+"start": 36.26,
+"end": 36.38
+},
+{
+"text": "shows",
+"start": 36.38,
+"end": 36.58
+},
+{
+"text": "up",
+"start": 36.58,
+"end": 36.74
+},
+{
+"text": "at",
+"start": 36.74,
+"end": 36.82
+},
+{
+"text": "a",
+"start": 36.82,
+"end": 36.9
+},
+{
+"text": "women's",
+"start": 36.9,
+"end": 37.24
+},
+{
+"text": "shelter",
+"start": 37.24,
+"end": 37.48
+},
+{
+"text": "with",
+"start": 37.48,
+"end": 37.66
+},
+{
+"text": "a",
+"start": 37.66,
+"end": 37.78
+},
+{
+"text": "huge",
+"start": 37.78,
+"end": 38.2
+},
+{
+"text": "check",
+"start": 38.2,
+"end": 38.52
+},
+{
+"text": "and",
+"start": 38.52,
+"end": 38.96
+},
+{
+"text": "toys",
+"start": 38.96,
+"end": 39.28
+},
+{
+"text": "for",
+"start": 39.28,
+"end": 39.54
+},
+{
+"text": "every",
+"start": 39.54,
+"end": 39.96
+},
+{
+"text": "single",
+"start": 39.96,
+"end": 40.28
+},
+{
+"text": "kid.",
+"start": 40.28,
+"end": 40.58
+},
+{
+"text": "Firefighters,",
+"start": 41.38,
+"end": 41.9
+},
+{
+"text": "families,",
+"start": 42.04,
+"end": 42.42
+},
+{
+"text": "total",
+"start": 42.76,
+"end": 42.98
+},
+{
+"text": "strangers",
+"start": 42.98,
+"end": 43.36
+},
+{
+"text": "on",
+"start": 43.36,
+"end": 43.64
+},
+{
+"text": "the",
+"start": 43.64,
+"end": 43.74
+},
+{
+"text": "street,",
+"start": 43.74,
+"end": 44.04
+},
+{
+"text": "and",
+"start": 44.46,
+"end": 44.7
+},
+{
+"text": "the",
+"start": 44.7,
+"end": 44.8
+},
+{
+"text": "video",
+"start": 44.8,
+"end": 45.04
+},
+{
+"text": "opens",
+"start": 45.04,
+"end": 45.42
+},
+{
+"text": "with",
+"start": 45.42,
+"end": 45.62
+},
+{
+"text": "one",
+"start": 45.62,
+"end": 45.94
+},
+{
+"text": "line.",
+"start": 45.94,
+"end": 46.2
+},
+{
+"text": "We",
+"start": 46.7,
+"end": 46.82
+},
+{
+"text": "gave",
+"start": 46.82,
+"end": 47.0
+},
+{
+"text": "it",
+"start": 47.0,
+"end": 47.14
+},
+{
+"text": "all",
+"start": 47.14,
+"end": 47.28
+},
+{
+"text": "away.",
+"start": 47.28,
+"end": 47.54
+},
+{
+"text": "Don't",
+"start": 47.96,
+"end": 48.18
+},
+{
+"text": "tell",
+"start": 48.18,
+"end": 48.3
+},
+{
+"text": "the",
+"start": 48.3,
+"end": 48.44
+},
+{
+"text": "label.",
+"start": 48.44,
+"end": 48.68
+},
+{
+"text": "That's",
+"start": 49.22,
+"end": 49.64
+},
+{
+"text": "why",
+"start": 49.64,
+"end": 49.8
+},
+{
+"text": "this",
+"start": 49.8,
+"end": 50.0
+},
+{
+"text": "song",
+"start": 50.0,
+"end": 50.26
+},
+{
+"text": "hits",
+"start": 50.26,
+"end": 50.46
+},
+{
+"text": "different.",
+"start": 50.46,
+"end": 50.86
+},
+{
+"text": "The",
+"start": 51.36,
+"end": 51.56
+},
+{
+"text": "biggest",
+"start": 51.56,
+"end": 51.84
+},
+{
+"text": "song",
+"start": 51.84,
+"end": 52.2
+},
+{
+"text": "of",
+"start": 52.2,
+"end": 52.32
+},
+{
+"text": "his",
+"start": 52.32,
+"end": 52.44
+},
+{
+"text": "life",
+"start": 52.44,
+"end": 52.82
+},
+{
+"text": "was",
+"start": 52.82,
+"end": 53.24
+},
+{
+"text": "never",
+"start": 53.24,
+"end": 53.58
+},
+{
+"text": "about",
+"start": 53.58,
+"end": 53.94
+},
+{
+"text": "him.",
+"start": 53.94,
+"end": 54.16
+},
+{
+"text": "So",
+"start": 54.8,
+"end": 55.02
+},
+{
+"text": "be",
+"start": 55.02,
+"end": 55.16
+},
+{
+"text": "honest,",
+"start": 55.16,
+"end": 55.38
+},
+{
+"text": "who",
+"start": 55.9,
+"end": 56.08
+},
+{
+"text": "would",
+"start": 56.08,
+"end": 56.22
+},
+{
+"text": "you",
+"start": 56.22,
+"end": 56.34
+},
+{
+"text": "help",
+"start": 56.34,
+"end": 56.52
+},
+{
+"text": "first?",
+"start": 56.52,
+"end": 56.76
+}
+]
+}

@@ -1,0 +1,275 @@
+{
+ "song": "Drake - God's Plan (Scorpion, 2018), 77 BPM",
+ "tiktok_start": "start the sound on the line 'I finesse down Weston Road' (Apple preview 0:02.49 = downbeat before it)",
+ "beat": 0.7773,
+ "ref_audio": "/tmp/gp/preview.m4a",
+ "ref_offset": 2.487,
+ "title": "\u201cGOD'S PLAN\u201d",
+ "subtitle": "explained",
+ "cap_y": 0.58,
+ "voice": {
+  "file": "voice_luke.mp3",
+  "words": "voice_luke_words.json",
+  "offset": 0.3,
+  "voice_name": "Luke - Upbeat Gaming Commentator (XwoZPZxbynR76suxXMHd), eleven_v4",
+  "replace": [
+   [
+    3,
+    4,
+    "$1 million"
+   ],
+   [
+    38,
+    39,
+    "$996,631"
+   ],
+   [
+    89,
+    90,
+    "$50,000"
+   ]
+  ],
+  "accent": [
+   "Drake",
+   "Drake's",
+   "God's",
+   "plan",
+   "2018",
+   "$1",
+   "cars",
+   "chains",
+   "mansion",
+   "away",
+   "Miami",
+   "free",
+   "minds",
+   "check",
+   "toys",
+   "Firefighters",
+   "families",
+   "strangers",
+   "label",
+   "never",
+   "first",
+   "himself",
+   "every",
+   "last"
+  ]
+ },
+ "song_gain_db": -7,
+ "scenes": [
+  {
+   "img": "img/s01.png",
+   "at": 0,
+   "motion": "in",
+   "title": true
+  },
+  {
+   "img": "img/s04.png",
+   "at": 2.82,
+   "motion": "out"
+  },
+  {
+   "img": "img/s01.png",
+   "at": 3.82,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.38
+   ]
+  },
+  {
+   "img": "img/s16.png",
+   "at": 6.9799999999999995,
+   "motion": "in"
+  },
+  {
+   "img": "img/s01.png",
+   "at": 9.760000000000002,
+   "motion": "left",
+   "focus": [
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "img": "img/s02.png",
+   "at": 11.100000000000001,
+   "motion": "right"
+  },
+  {
+   "img": "img/s03.png",
+   "at": 12.860000000000001,
+   "motion": "in"
+  },
+  {
+   "img": "img/s04.png",
+   "at": 14.940000000000001,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "img": "img/s05.png",
+   "at": 17.12,
+   "motion": "in",
+   "focus": [
+    0.6,
+    0.62
+   ]
+  },
+  {
+   "img": "img/s05.png",
+   "at": 18.94,
+   "motion": "in",
+   "focus": [
+    0.45,
+    0.35
+   ]
+  },
+  {
+   "img": "img/s06.png",
+   "at": 19.6,
+   "motion": "left"
+  },
+  {
+   "img": "img/s16.png",
+   "at": 20.62,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "img": "img/s07.png",
+   "at": 22.560000000000002,
+   "motion": "in"
+  },
+  {
+   "img": "img/s08.png",
+   "at": 24.7,
+   "motion": "right"
+  },
+  {
+   "img": "img/s09.png",
+   "at": 26.66,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "img": "img/s09.png",
+   "at": 30.48,
+   "motion": "out",
+   "focus": [
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "img": "img/s10.png",
+   "at": 32.699999999999996,
+   "motion": "in"
+  },
+  {
+   "img": "img/s10.png",
+   "at": 35.199999999999996,
+   "motion": "in",
+   "focus": [
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "img": "img/s11.png",
+   "at": 36.559999999999995,
+   "motion": "in"
+  },
+  {
+   "img": "img/s12.png",
+   "at": 38.82,
+   "motion": "left"
+  },
+  {
+   "img": "img/s13.png",
+   "at": 41.68,
+   "motion": "in"
+  },
+  {
+   "img": "img/s14.png",
+   "at": 42.339999999999996,
+   "motion": "right"
+  },
+  {
+   "img": "img/s15.png",
+   "at": 43.059999999999995,
+   "motion": "in"
+  },
+  {
+   "img": "img/s03.png",
+   "at": 44.76,
+   "motion": "out"
+  },
+  {
+   "img": "img/s07.png",
+   "at": 47.0,
+   "motion": "in",
+   "focus": [
+    0.4,
+    0.45
+   ]
+  },
+  {
+   "img": "img/s02.png",
+   "at": 48.26,
+   "motion": "in",
+   "focus": [
+    0.65,
+    0.45
+   ]
+  },
+  {
+   "img": "img/s17.png",
+   "at": 49.519999999999996,
+   "motion": "out"
+  },
+  {
+   "img": "img/s16.png",
+   "at": 51.66,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.42
+   ]
+  },
+  {
+   "img": "img/s17.png",
+   "at": 53.12,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "polaroid": "img/s07.png",
+   "bg": "img/s17.png",
+   "at": 55.099999999999994,
+   "beats": 8,
+   "text": "Who would you help first?",
+   "cta": "FOLLOW FOR THE NEXT SONG",
+   "cta_at": 2.0
+  },
+  {
+   "img": "img/s01.png",
+   "beats": 2,
+   "motion": "in",
+   "title": true
+  }
+ ]
+}
