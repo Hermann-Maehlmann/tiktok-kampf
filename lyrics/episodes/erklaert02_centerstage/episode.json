@@ -1,0 +1,263 @@
+{
+ "song": "Don Toliver feat. Roy Blair - CENTERSTAGE (Nitrous, 2026), ~78 BPM half-time",
+ "tiktok_start": "song recording 0:35.32 ('If you let me drown' second time)",
+ "beat": 0.7689,
+ "ref_audio": "/tmp/cs/song.wav",
+ "ref_offset": 35.318,
+ "title": "\u201cCENTERSTAGE\u201d",
+ "subtitle": "explained",
+ "cap_y": 0.58,
+ "voice": {
+  "file": "voice.mp3",
+  "words": "voice_words.json",
+  "offset": 0.3,
+  "voice_name": "Luke - Upbeat Gaming Commentator (XwoZPZxbynR76suxXMHd), eleven_v4",
+  "replace": [
+   [
+    23,
+    24,
+    "Alief,"
+   ],
+   [
+    45,
+    46,
+    "Donny Womack,"
+   ],
+   [
+    50,
+    51,
+    "Astroworld."
+   ],
+   [
+    66,
+    67,
+    "Cactus Jack."
+   ],
+   [
+    80,
+    81,
+    "No Pole"
+   ],
+   [
+    72,
+    73,
+    "No Idea"
+   ],
+   [
+    76,
+    77,
+    "After Party"
+   ],
+   [
+    108,
+    109,
+    "Centerstage."
+   ],
+   [
+    168,
+    169,
+    "center stage?"
+   ]
+  ],
+  "accent": [
+   "Don",
+   "Toliver",
+   "one",
+   "year",
+   "Houston",
+   "Caleb",
+   "2018",
+   "Travis",
+   "Scott",
+   "TikTok",
+   "viral",
+   "billion",
+   "Octane",
+   "Grammy",
+   "Nitrous",
+   "guitar",
+   "Roy",
+   "Blair",
+   "Billboard",
+   "fame",
+   "love",
+   "spotlight",
+   "dad",
+   "Kali",
+   "Uchis",
+   "your"
+  ]
+ },
+ "song_gain_db": -20,
+ "scenes": [
+  {
+   "img": "img/s01.png",
+   "at": 0.3,
+   "motion": "in",
+   "title": true
+  },
+  {
+   "img": "img/s01.png",
+   "at": 2.9,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "img": "img/s02.png",
+   "at": 6.2,
+   "motion": "in"
+  },
+  {
+   "img": "img/s03.png",
+   "at": 9.5,
+   "motion": "left"
+  },
+  {
+   "img": "img/s04.png",
+   "at": 11.8,
+   "motion": "in"
+  },
+  {
+   "img": "img/s04.png",
+   "at": 14.1,
+   "motion": "in",
+   "focus": [
+    0.55,
+    0.5
+   ]
+  },
+  {
+   "img": "img/s05.png",
+   "at": 15.0,
+   "motion": "out"
+  },
+  {
+   "img": "img/s06.png",
+   "at": 17.2,
+   "motion": "right"
+  },
+  {
+   "img": "img/s07.png",
+   "at": 19.9,
+   "motion": "in"
+  },
+  {
+   "img": "img/s08.png",
+   "at": 21.8,
+   "motion": "in"
+  },
+  {
+   "img": "img/s08.png",
+   "at": 23.6,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "img": "img/s08.png",
+   "at": 24.7,
+   "motion": "out",
+   "focus": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "img": "img/s09.png",
+   "at": 26.4,
+   "motion": "in"
+  },
+  {
+   "img": "img/s10.png",
+   "at": 29.3,
+   "motion": "in"
+  },
+  {
+   "img": "img/s10.png",
+   "at": 32.3,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "img": "img/s11.png",
+   "at": 34.1,
+   "motion": "right"
+  },
+  {
+   "img": "img/s01.png",
+   "at": 36.3,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "img": "img/s18.png",
+   "at": 38.3,
+   "motion": "in"
+  },
+  {
+   "img": "img/s12.png",
+   "at": 40.5,
+   "motion": "left"
+  },
+  {
+   "img": "img/s13.png",
+   "at": 43.3,
+   "motion": "in"
+  },
+  {
+   "img": "img/s14.png",
+   "at": 45.4,
+   "motion": "in"
+  },
+  {
+   "img": "img/s14.png",
+   "at": 47.6,
+   "motion": "in",
+   "focus": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "img": "img/s15.png",
+   "at": 48.7,
+   "motion": "right"
+  },
+  {
+   "img": "img/s16.png",
+   "at": 50.9,
+   "motion": "in"
+  },
+  {
+   "img": "img/s17.png",
+   "at": 54.2,
+   "motion": "in"
+  },
+  {
+   "polaroid": "img/s17.png",
+   "bg": "img/s14.png",
+   "at": 56.2,
+   "beats": 8,
+   "text": "Who's your center stage?",
+   "cta": "FOLLOW FOR THE NEXT SONG",
+   "cta_at": 2.0
+  },
+  {
+   "img": "img/s01.png",
+   "beats": 2,
+   "motion": "in",
+   "title": true
+  }
+ ]
+}
