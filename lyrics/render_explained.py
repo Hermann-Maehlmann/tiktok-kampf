@@ -52,7 +52,8 @@ def caption(frame, text, age, y=0.56):
     d = ImageDraw.Draw(frame)
     widths = [d.textlength(p, font=CAP) for p, _ in parts]
     tot = sum(widths)
-    s = 0.82 + 0.18 * ease(age / 0.13)
+    fit = min(1.0, W * 0.9 / (tot + 80))  # shrink captions that would run off-screen
+    s = (0.82 + 0.18 * ease(age / 0.13)) * fit
     lay = Image.new("RGBA", (int(tot + 80), 220), (0, 0, 0, 0))
     x = 40
     for (p, a), w in zip(parts, widths):
