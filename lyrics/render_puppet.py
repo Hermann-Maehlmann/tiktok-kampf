@@ -7,7 +7,8 @@ episode.json: {"dur", "voice": {"file", "offset", "words": [[text, start, end], 
   "title": {"text", "sub", "spans": [[t0, t1]]}, "cap_y", "song": {"file", "start", "gain"},
   "scenes": [{"img", "at", "cam": [[zoom, cx, cy], [zoom, cx, cy]],          # start / end framing, 0..1 image coords
      "puppets": [{"x": [x0, x1], "feet": y, "top": y, "head": [x, y, r], "sway", "nod", "hop"}],
-     "cut": y, "cap_y", "slide": [dx, dy], "big": {"t", "text", "xy", "size"}, "fx": ["lights", "snow", "confetti", "spot", "speed"]}]}
+     "th": mask threshold, "box": [x0, y0, x1, y1] = only cut out here, "cut": y, "cap_y", "slide": [dx, dy], "big": {"t", "text", "xy", "size"}, "fx": ["lights", "snow", "confetti", "spot", "speed"]},
+    {"polaroid": img, "bg": img, "at", "text", "cta", "cta_at"}]}             # ending card; song.outro = [t, gain] lifts the music there
 """
 import json, math, os, subprocess, sys
 import cv2
@@ -15,6 +16,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render_explained import polaroid  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 F2 = os.path.join(HERE, "..", "explainer", "fonts2")
@@ -47,7 +51,10 @@ class Layers:
         im = cv2.imread(p)[:, :, ::-1]
         m = cv2.imread(os.path.join(base, "masks", os.path.basename(p)), 0)
         self.h, self.w = im.shape[:2]
-        m = (smooth((m.astype(np.float32) - 110) / 80) * 255).astype(np.uint8)       # no half-transparent ghosts
+        m = (smooth((m.astype(np.float32) - sc.get("th", 110)) / 80) * 255).astype(np.uint8)       # no half-transparent ghosts
+        if "box" in sc:                                                  # only this part is a moving figure
+            x0, y0, x1, y1 = (int(v * n) for v, n in zip(sc["box"], (self.w, self.h) * 2))
+            b = np.zeros_like(m); b[y0:y1, x0:x1] = 255; m = np.minimum(m, b)
         cut = int(sc.get("cut", 1.0) * self.h)                           # below: leave picture untouched (props at the feet)
         m[cut:] = 0
         n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0).astype(np.uint8))
@@ -235,10 +242,13 @@ def mix(ep, base, silent, out):
     wavfile.write(tmp, SR, (np.clip(sfx_track(ep), -1, 1) * 32767).astype(np.int16))
     v, s, dur = ep["voice"], ep["song"], ep["dur"]
     d = int(v.get("offset", 0) * 1000)
+    gain = str(s["gain"])
+    if "outro" in s:
+        gain = f"{gain}+({s['outro'][1]}-{gain})*clip((t-{s['outro'][0]})/0.8,0,1)"
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", os.path.join(base, v["file"]), "-ss", str(s["start"]), "-t", str(dur),
         "-i", s["file"], "-i", tmp, "-filter_complex",
         f"[1:a]aresample={SR},adelay={d}|{d},apad,atrim=0:{dur},loudnorm=I=-14:TP=-1.5,aresample={SR},aformat=channel_layouts=stereo[v];"
-        f"[2:a]aresample={SR},aformat=channel_layouts=stereo,volume={s['gain']},afade=t=in:d=0.2,afade=t=out:st={dur - 0.7}:d=0.7[m];"
+        f"[2:a]aresample={SR},aformat=channel_layouts=stereo,volume='{gain}':eval=frame,afade=t=in:d=0.2,afade=t=out:st={dur - 0.7}:d=0.7[m];"
         f"[3:a]aformat=channel_layouts=stereo[x];[v][m][x]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.89:level=false[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(dur), "-movflags", "+faststart", out])
     os.remove(tmp)
@@ -268,6 +278,7 @@ def main():
         return
     for i, sc in enumerate(scs):
         sc["end"] = scs[i + 1]["at"] if i + 1 < len(scs) else ep["dur"]
+    pol = {}
     caps, vig = Captions(ep), grain_vignette()
     ti = ep.get("title")
     if ti:
@@ -281,6 +292,13 @@ def main():
         si = max(i for i, s in enumerate(scs) if s["at"] <= t + 1e-6)
         sc = scs[si]
         lt, dur = t - sc["at"], sc["end"] - sc["at"]
+        if "polaroid" in sc:
+            frame = np.asarray(polaroid(None, sc, lt, dur, base, pol).convert("RGB")).copy()
+            if test:
+                cv2.imwrite(f"{out}.{fi}.jpg", frame[:, :, ::-1])
+            else:
+                ff.stdin.write(frame.tobytes())
+            continue
         if si not in cache:
             cache = {si: Layers(sc, base)}
         L = cache[si]
